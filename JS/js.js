@@ -1,6 +1,58 @@
+const themeStorageKey = 'explore-morocco-theme';
+const pageRoot = document.documentElement;
+let currentTheme = 'light';
+
+try {
+  currentTheme = localStorage.getItem(themeStorageKey) === 'dark' ? 'dark' : 'light';
+} catch {
+  currentTheme = 'light';
+}
+
+pageRoot.dataset.theme = currentTheme;
+
 document.addEventListener('DOMContentLoaded', () => {
   const loader = document.getElementById('page-loader');
   if (loader) setTimeout(() => loader.classList.add('hidden'), 1300);
+
+  const themeToggle = document.getElementById('theme-toggle');
+  const themeIcon = themeToggle?.querySelector('.theme-toggle-icon');
+  const themeLabel = themeToggle?.querySelector('.theme-toggle-label');
+
+  const updateThemeLogos = () => {
+    const isDark = pageRoot.dataset.theme === 'dark';
+    document.querySelectorAll('[data-theme-logo]').forEach((logo) => {
+      logo.src = isDark ? logo.dataset.darkSrc : logo.dataset.lightSrc;
+    });
+  };
+
+  const updateThemeButton = () => {
+    const isDark = pageRoot.dataset.theme === 'dark';
+    themeToggle?.setAttribute('aria-pressed', String(isDark));
+    themeToggle?.setAttribute('aria-label', isDark ? 'Activer le mode clair' : 'Activer le mode sombre');
+    themeToggle?.setAttribute('title', isDark ? 'Activer le mode clair' : 'Activer le mode sombre');
+
+    if (themeIcon) themeIcon.textContent = isDark ? '☀' : '☾';
+    if (themeLabel) themeLabel.textContent = isDark ? 'Mode clair' : 'Mode sombre';
+  };
+
+  updateThemeLogos();
+
+  if (themeToggle) {
+    updateThemeButton();
+    themeToggle.addEventListener('click', () => {
+      currentTheme = pageRoot.dataset.theme === 'dark' ? 'light' : 'dark';
+      pageRoot.dataset.theme = currentTheme;
+
+      try {
+        localStorage.setItem(themeStorageKey, currentTheme);
+      } catch {
+        currentTheme = pageRoot.dataset.theme;
+      }
+
+      updateThemeButton();
+      updateThemeLogos();
+    });
+  }
 
   const menuButton = document.getElementById('menu-button');
   const menu = document.getElementById('menu-principal');

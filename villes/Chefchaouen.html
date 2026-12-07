@@ -2,19 +2,26 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chefchaouen - Explorer le Maroc</title>
-     <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../JS/js.js" defer></script>
 </head>
 <body id="page-chefchaouen">
   <header id="main-nav">
-    <img src="../images/explore_morocco_logo_transparent.jpeg" alt="Logo ExploreMorocco" width="75"><nav >
+    <img src="../images/Explore_Morocco_Dark_Mode.png" alt="Logo ExploreMorocco" width="75" data-theme-logo data-light-src="../images/Explore_Morocco_Dark_Mode.png" data-dark-src="../images/Explore_Morocco_Light_Mode.png"><nav >
     
         <a href="../Accueil.html" target="_self">Accueil</a>  |
         <a href="Marrakech.html" target="_self">Marrakech</a>  |
         <a href="Fès.html" target="_self">Fès</a>  |
         <a href="Rabat.html" target="_self">Rabat</a>  |
+        <a href="Ouarzazate.html" target="_self">Ouarzazate</a>  |
         <a href="Casablanca.html" target="_self">Casablanca</a>
 </nav>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Activer le mode sombre" aria-pressed="false" title="Activer le mode sombre">
+            <span class="theme-toggle-icon" aria-hidden="true">☾</span>
+            <span class="theme-toggle-label">Mode sombre</span>
+        </button>
 </header>
     <main>
     <section id="bienvenueChef">
@@ -70,6 +77,5 @@
         <p align="center">&copy; 2026 ExploreMorocco Réalisé par :</p>
         <p align="center">Ahmed El Baz, Salaheddine Chtioui, Yassine Barkouch, Ayoub Ait Merri</p>
     </footer>
- <script src="../js/js.js"></script>
 </body>
 </html>

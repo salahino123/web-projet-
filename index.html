@@ -6,15 +6,15 @@
     <title>Explore Morocco - Découvrir le Maroc</title>
     <meta name="description" content="ExploreMorocco, votre site pour découvrir les villes et les paysages du Maroc">
     <link rel="stylesheet" href="css/style.css">
-    <script src="js/js.js"></script>
+    <script src="JS/js.js" defer></script>
 </head>
 <body>
 <div id="page-loader">
-  <img src="images/Explore Morocco Logo.png" alt="Explore Morocco" class="loader-logo">
+  <img src="images/Explore_Morocco_Dark_Mode.png" alt="Explore Morocco" class="loader-logo" data-theme-logo data-light-src="images/Explore_Morocco_Dark_Mode.png" data-dark-src="images/Explore_Morocco_Light_Mode.png">
 </div>
     <header>
         <a href="Accueil.html" aria-label="ExploreMorocco-Accueil">
-            <img src="images/Explore Morocco Logo.png" alt="Logo ExploreMorocco" width="75">
+            <img src="images/Explore_Morocco_Dark_Mode.png" alt="Logo ExploreMorocco" width="75" data-theme-logo data-light-src="images/Explore_Morocco_Dark_Mode.png" data-dark-src="images/Explore_Morocco_Light_Mode.png">
         </a>
         <button id="menu-button" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-principal">☰</button>
         <nav id="menu-principal">
@@ -32,6 +32,10 @@
             </span>
             <a href="#">Zones naturelles</a>
             <a href="#">Contact</a>
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Activer le mode sombre" aria-pressed="false" title="Activer le mode sombre">
+                <span class="theme-toggle-icon" aria-hidden="true">☾</span>
+                <span class="theme-toggle-label">Mode sombre</span>
+            </button>
         </nav>
     </header>
 
