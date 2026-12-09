@@ -1781,57 +1781,76 @@ body {
 }
 
 /* Chefchaouen page styling */
+
+/* Chefchaouen page styling */
 #page-chefchaouen {
   --chef-blue: #1a4d8f;
   --chef-blue-dark: #12345b;
   --chef-accent: #4ca6cf;
   --chef-shadow: rgba(26,77,143,0.2);
-  font-family: 'Poppins', sans-serif;
-}
 
-#page-chefchaouen {
-  display: flex;
-  flex-direction: column;
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.6;
   min-height: 100vh;
 }
 
-#page-chefchaouen > #bienvenueChef {
-  order: 1;
+/* Main Header - same structure as Marrakech */
+#page-chefchaouen > header#bienvenueChef {
+  display: block;
+  position: relative;
+  top: auto;
+  z-index: auto;
+  margin: 0;
+  padding: clamp(65px, 10vw, 110px) 20px;
+  text-align: center;
+
+  background:
+    repeating-linear-gradient(
+      45deg,
+      transparent 0 24px,
+      rgba(255,255,255,0.045) 24px 26px
+    ),
+    linear-gradient(
+      135deg,
+      var(--chef-blue-dark),
+      var(--chef-blue) 58%,
+      var(--chef-accent)
+    );
+
+  color: white;
+  border-radius: 0 0 42px 42px;
+  box-shadow: none;
+  backdrop-filter: none;
 }
 
+#page-chefchaouen > header#bienvenueChef h1 {
+  font-size: clamp(32px, 5vw, 50px);
+  margin-bottom: 12px;
+}
+
+#page-chefchaouen > header#bienvenueChef p {
+  max-width: 700px;
+  margin: 0 auto;
+  opacity: 0.94;
+}
+
+/* Navigation - same layout as Marrakech */
 #page-chefchaouen > #main-nav {
-  order: 2;
-}
-
-#page-chefchaouen > main {
-  order: 3;
-}
-
-#page-chefchaouen > #main-footer {
-  order: 4;
-}
-
-#page-chefchaouen #main-nav {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 18px;
-  padding: 14px 5%;
-  background: rgba(255,255,255,0.9);
-  backdrop-filter: blur(10px);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  box-shadow: 0 2px 15px rgba(0,0,0,0.07);
-}
-
-#page-chefchaouen #main-nav nav {
   display: flex;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
   gap: 8px;
+  padding: 14px 5%;
+
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(10px);
+
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  box-shadow: 0 2px 15px rgba(0,0,0,0.07);
 }
 
 #page-chefchaouen #main-nav a {
@@ -1839,6 +1858,14 @@ body {
   padding: 8px 11px;
   border: 0;
   border-radius: 8px;
+
+  color: #222;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+
+  position: relative;
+  transition: 0.2s;
 }
 
 #page-chefchaouen #main-nav a:hover {
@@ -1846,31 +1873,7 @@ body {
   background: var(--sand);
 }
 
-#page-chefchaouen #bienvenueChef {
-  display: block;
-  position: relative;
-  top: auto;
-  z-index: auto;
-  text-align: center;
-  padding: clamp(65px, 10vw, 110px) 20px;
-  background:
-    repeating-linear-gradient(45deg, transparent 0 24px, rgba(255,255,255,0.045) 24px 26px),
-    linear-gradient(135deg, var(--chef-blue-dark), var(--chef-blue) 58%, var(--chef-accent));
-  color: white;
-  border-radius: 0 0 42px 42px;
-}
-
-#page-chefchaouen #bienvenueChef h1 {
-  font-size: clamp(32px, 5vw, 50px);
-  margin-bottom: 12px;
-}
-
-#page-chefchaouen #bienvenueChef p {
-  max-width: 700px;
-  margin: 0 auto;
-  opacity: 0.94;
-}
-
+/* Medina and Gallery */
 #page-chefchaouen #section-medina,
 #page-chefchaouen #section-galerie {
   max-width: 1100px;
@@ -1894,6 +1897,7 @@ body {
   box-shadow: 0 5px 20px rgba(0,0,0,0.05);
 }
 
+/* Attraction lists */
 #page-chefchaouen #list-monuments li {
   border-left-color: var(--chef-blue);
 }
@@ -1913,6 +1917,7 @@ body {
   box-shadow: 0 10px 25px var(--chef-shadow);
 }
 
+/* Gallery */
 #page-chefchaouen #galerie-grid {
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 20px;
@@ -1932,20 +1937,19 @@ body {
   box-shadow: 0 14px 30px var(--chef-shadow);
 }
 
+/* Footer */
 #page-chefchaouen #main-footer {
   margin-top: 60px;
   background: var(--chef-blue-dark);
   color: rgba(255,255,255,0.82);
 }
 
+/* Responsive */
 @media (max-width: 600px) {
-  #page-chefchaouen #main-nav {
-    gap: 8px;
-    padding: 10px 4%;
-  }
 
-  #page-chefchaouen #main-nav nav {
+  #page-chefchaouen #main-nav {
     gap: 2px;
+    padding: 10px 4%;
   }
 
   #page-chefchaouen #main-nav a {
